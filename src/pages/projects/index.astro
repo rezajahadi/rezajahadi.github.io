@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../data/content';
+import { githubUrl } from '../../data/profile';
+
+const projects = await getProjects();
+const description = 'Work in GPU computing, distributed and edge inference, model quantization, and software engineering.';
+---
+<BaseLayout title="Projects" description={description}>
+  <header class="page-heading">
+    <h1>Projects</h1>
+    <p class="lede">{description}</p>
+  </header>
+  <section aria-labelledby="portfolio-heading">
+    <div class="section-heading">
+      <h2 id="portfolio-heading">Project archive</h2>
+      <a href={githubUrl}>More on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="entry-list project-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </ul>
+  </section>
+</BaseLayout>

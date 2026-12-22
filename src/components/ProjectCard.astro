@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { projectUrl } from '../data/content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, description, technologies } = project.data;
+---
+<li class="list-entry">
+  <h3><a href={projectUrl(project.id)}>{title}</a></h3>
+  <p>{description}</p>
+  <p class="entry-meta">{technologies.join(' · ')}</p>
+</li>

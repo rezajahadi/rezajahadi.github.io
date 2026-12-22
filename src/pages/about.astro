@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Portrait from '../components/Portrait.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import { thesis } from '../data/profile';
+---
+<BaseLayout title="About" description="Reza Jahadi’s engineering background, education, research interests, and contact details." narrow>
+  <div class="intro about-intro">
+    <h1>About</h1>
+    <Portrait />
+    <p class="lede intro-body">I’m Reza Jahadi, a software engineer and AI researcher interested in what happens when software and hardware are designed together.</p>
+  </div>
+  <div class="prose">
+    <section>
+      <h2>Engineering and research</h2>
+      <p>I work on efficient systems across the machine learning stack. That includes pruning, quantization, and transformer compression, as well as low-level programming, GPU computing, and firmware and drivers for embedded platforms.</p>
+      <p>The same performance questions come up in simulation software, scientific kernels, and game engines. I’m interested in how compute, memory, and energy constraints shape the programs we write.</p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <p>I earned a Master of Science in Electrical and Computer Engineering at Lakehead University. My <a href={thesis.url}>2025 thesis</a> studied zero-shot pruning of transformer language models.</p>
+    </section>
+
+    <section id="hobbies">
+      <h2>Outside work</h2>
+      <p>I like mystery and thriller films, especially stories with clever twists and psychological depth. I also enjoy traveling and spending time in nature, from hiking through forests to visiting lakes and waterfalls.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Get in touch</h2>
+      <ProfileLinks showAddress />
+    </section>
+  </div>
+</BaseLayout>

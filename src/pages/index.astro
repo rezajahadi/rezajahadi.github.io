@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Portrait from '../components/Portrait.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { getProjects, getPublishedPosts } from '../data/content';
+import { publications } from '../data/publications';
+
+const [posts, projects] = await Promise.all([getPublishedPosts(), getProjects()]);
+const intro = 'I work on efficient AI systems, from pruning and quantizing models to writing GPU kernels and developing embedded firmware.';
+---
+<BaseLayout title="Reza Jahadi · Software Engineer and AI Researcher" description={intro}>
+  <section class="intro home-intro" id="about" aria-labelledby="home-title">
+    <div>
+      <h1 id="home-title">Reza Jahadi</h1>
+      <p class="role">Software engineer and AI researcher</p>
+    </div>
+    <Portrait />
+    <div class="intro-body">
+      <p class="intro-copy">{intro} Here I share what I build, research, and learn.</p>
+      <div id="contact"><ProfileLinks /></div>
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="latest-title">
+    <div class="section-heading">
+      <h2 id="latest-title">Latest writing</h2>
+      <a href="/blog/">All writing <span aria-hidden="true">→</span></a>
+    </div>
+    {posts.length ? (
+      <ul class="entry-list">{posts.slice(0, 3).map((post) => <ArticleCard post={post} />)}</ul>
+    ) : (
+      <p class="empty-state">The first article is in progress. I’ll share notes here on software engineering, AI systems, and high-performance computing.</p>
+    )}
+  </section>
+
+  <section class="home-section" id="projects" aria-labelledby="selected-projects">
+    <div class="section-heading">
+      <h2 id="selected-projects">Selected projects</h2>
+      <a href="/projects/">All projects <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="entry-list project-grid">
+      {projects.filter(({ data }) => data.featured).map((project) => <ProjectCard project={project} />)}
+    </ul>
+  </section>
+
+  <section class="home-section" id="publications" aria-labelledby="selected-publications">
+    <div class="section-heading">
+      <h2 id="selected-publications">Selected research</h2>
+      <a href="/research/">All research <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="entry-list">
+      {publications.slice(0, 2).map((publication) => <PublicationItem publication={publication} compact />)}
+    </ul>
+  </section>
+
+  <section class="home-section" id="hobbies" aria-labelledby="outside-work">
+    <h2 id="outside-work">Outside work</h2>
+    <p>I enjoy mystery and thriller films, traveling, and getting outdoors. <a href="/about/#hobbies">More about me</a>.</p>
+  </section>
+</BaseLayout>

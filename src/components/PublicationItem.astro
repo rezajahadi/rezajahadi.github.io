@@ -1,0 +1,16 @@
+---
+import type { publications } from '../data/publications';
+
+interface Props {
+  publication: (typeof publications)[number];
+  compact?: boolean;
+}
+const { publication, compact = false } = Astro.props;
+const { title, authors, venue, year, description, url } = publication;
+---
+<li class="list-entry">
+  <h3><a href={url}>{title}</a></h3>
+  {!compact && <p>{authors}</p>}
+  <p class="entry-meta"><cite>{venue}</cite> · {year}</p>
+  {!compact && <p>{description}</p>}
+</li>

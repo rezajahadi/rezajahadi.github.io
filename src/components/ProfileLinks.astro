@@ -1,0 +1,13 @@
+---
+import { professionalLinks } from '../data/profile';
+
+interface Props {
+  showAddress?: boolean;
+}
+const { showAddress = false } = Astro.props;
+---
+<ul class="profile-links">
+  {professionalLinks.map(({ label, href }) =>
+    <li><a href={href}>{showAddress && href.startsWith('mailto:') ? href.slice(7) : label}</a></li>
+  )}
+</ul>
