@@ -1,48 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Portrait from '../components/Portrait.astro';
-import ProfileLinks from '../components/ProfileLinks.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import { getProjects, getPublishedPosts } from '../data/content';
 import { publications } from '../data/publications';
+import { githubUrl } from '../data/profile';
 
 const [posts, projects] = await Promise.all([getPublishedPosts(), getProjects()]);
-const intro = 'I work on efficient AI systems, from pruning and quantizing models to writing GPU kernels and developing embedded firmware.';
+const intro = "I'm a software engineer and AI researcher working at the intersection of software, hardware, and high-performance computing.";
 ---
 <BaseLayout title="Reza Jahadi · Software Engineer and AI Researcher" description={intro}>
-  <section class="intro home-intro" id="about" aria-labelledby="home-title">
-    <div>
-      <h1 id="home-title">Reza Jahadi</h1>
-      <p class="role">Software engineer and AI researcher</p>
+  <section class="home-intro" id="about" aria-labelledby="home-title">
+    <div class="hero-heading">
+      <h1 id="home-title">I'm Reza.</h1>
+      <p class="intro-copy">{intro}</p>
     </div>
-    <Portrait />
-    <div class="intro-body">
-      <p class="intro-copy">{intro} Here I share what I build, research, and learn.</p>
-      <div id="contact"><ProfileLinks /></div>
+    <div class="hero-portrait"><Portrait featured /></div>
+    <div class="hero-content">
+      <p class="intro-copy">I write about the systems I build, the problems I encounter, and what I learn along the way.</p>
+      <div class="hero-actions">
+        <a class="action primary-action" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+        <a class="action secondary-action" href={githubUrl}>GitHub <span aria-hidden="true">↗</span></a>
+        <a class="text-action" id="contact" href="/about/#contact">Contact</a>
+      </div>
     </div>
   </section>
 
-  <section class="home-section" aria-labelledby="latest-title">
-    <div class="section-heading">
-      <h2 id="latest-title">Latest writing</h2>
-      <a href="/blog/">All writing <span aria-hidden="true">→</span></a>
-    </div>
-    {posts.length ? (
+  {posts.length > 0 && (
+    <section class="home-section" aria-labelledby="latest-title">
+      <div class="section-heading">
+        <h2 id="latest-title">Latest writing</h2>
+        <a href="/blog/">All writing <span aria-hidden="true">→</span></a>
+      </div>
       <ul class="entry-list">{posts.slice(0, 3).map((post) => <ArticleCard post={post} />)}</ul>
-    ) : (
-      <p class="empty-state">The first article is in progress. I’ll share notes here on software engineering, AI systems, and high-performance computing.</p>
-    )}
-  </section>
+    </section>
+  )}
 
   <section class="home-section" id="projects" aria-labelledby="selected-projects">
     <div class="section-heading">
       <h2 id="selected-projects">Selected projects</h2>
       <a href="/projects/">All projects <span aria-hidden="true">→</span></a>
     </div>
-    <ul class="entry-list project-grid">
-      {projects.filter(({ data }) => data.featured).map((project) => <ProjectCard project={project} />)}
+    <ul class="entry-list project-gallery">
+      {projects.filter(({ data }) => data.featured).map((project) => <ProjectCard project={project} featured />)}
     </ul>
   </section>
 
@@ -51,13 +53,10 @@ const intro = 'I work on efficient AI systems, from pruning and quantizing model
       <h2 id="selected-publications">Selected research</h2>
       <a href="/research/">All research <span aria-hidden="true">→</span></a>
     </div>
-    <ul class="entry-list">
+    <ul class="entry-list research-index">
       {publications.slice(0, 2).map((publication) => <PublicationItem publication={publication} compact />)}
     </ul>
   </section>
 
-  <section class="home-section" id="hobbies" aria-labelledby="outside-work">
-    <h2 id="outside-work">Outside work</h2>
-    <p>I enjoy mystery and thriller films, traveling, and getting outdoors. <a href="/about/#hobbies">More about me</a>.</p>
-  </section>
+  <p class="personal-link" id="hobbies"><a class="text-action" href="/about/#hobbies">Outside work <span aria-hidden="true">→</span></a></p>
 </BaseLayout>

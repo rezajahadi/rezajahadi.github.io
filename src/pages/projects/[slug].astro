@@ -19,8 +19,8 @@ const { Content } = await render(project);
       <p class="lede">{description}</p>
       <p class="entry-meta">{technologies.join(' · ')}</p>
       <ul class="profile-links">
-        <li><a href={repository}>Source on GitHub</a></li>
-        {slides && <li><a href={slides}>Project slides</a></li>}
+        <li><a href={repository}>Source on GitHub <span aria-hidden="true">↗</span></a></li>
+        {slides && <li><a href={slides}>Project slides <span aria-hidden="true">↗</span></a></li>}
       </ul>
     </header>
     <div class="prose">

@@ -11,24 +11,26 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 <header class="site-header">
   <div class="shell header-inner">
     <a class="wordmark" href="/">Reza Jahadi</a>
-    <nav aria-label="Main navigation">
-      <ul class="nav-list">
-        {pages.map(({ href, label }) => {
-          const current = path === href;
-          const section = href !== '/' && path.startsWith(href);
-          return <li><a href={href} aria-current={current ? 'page' : section ? 'location' : undefined}>{label}</a></li>;
-        })}
-      </ul>
-    </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <path d="M20.5 14a8.7 8.7 0 0 1-10.6-10.5A8.7 8.7 0 1 0 20.5 14Z" />
-      </svg>
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-      </svg>
-    </button>
+    <div class="header-controls">
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          {pages.map(({ href, label }) => {
+            const current = path === href;
+            const section = href !== '/' && path.startsWith(href);
+            return <li><a href={href} aria-current={current ? 'page' : section ? 'location' : undefined}>{label}</a></li>;
+          })}
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M20.5 14a8.7 8.7 0 0 1-10.6-10.5A8.7 8.7 0 1 0 20.5 14Z" />
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
 

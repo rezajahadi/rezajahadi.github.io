@@ -8,6 +8,6 @@ const { showAddress = false } = Astro.props;
 ---
 <ul class="profile-links">
   {professionalLinks.map(({ label, href }) =>
-    <li><a href={href}>{showAddress && href.startsWith('mailto:') ? href.slice(7) : label}</a></li>
+    <li><a href={href}>{showAddress && href.startsWith('mailto:') ? href.slice(7) : label}{!href.startsWith('mailto:') && <span aria-hidden="true"> ↗</span>}</a></li>
   )}
 </ul>
