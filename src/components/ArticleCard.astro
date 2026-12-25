@@ -14,7 +14,7 @@ const { title, description, pubDate, tags, draft } = post.data;
     {draft ? 'Draft preview' : <time datetime={dateAttribute(pubDate)}>{dateLabel.format(pubDate)}</time>}
     {showReadingTime && ` · ${readingMinutes(post.body)} min read`}
   </p>
-  <h3><a href={articleUrl(post.id)}>{title}</a></h3>
+  <h3><a href={articleUrl(post)}>{title}</a></h3>
   <p>{description}</p>
   {tags.length > 0 && <p class="entry-meta">{tags.join(' · ')}</p>}
 </li>

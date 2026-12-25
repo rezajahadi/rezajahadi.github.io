@@ -9,12 +9,12 @@ export const GET: APIRoute = async ({ site }) => {
     title: 'Writing by Reza Jahadi',
     description: writingDescription,
     site: new URL('/blog/', site),
-    items: (await getPublishedPosts()).map(({ id, data }) => ({
-      title: data.title,
-      description: data.description,
-      pubDate: data.pubDate,
-      categories: data.tags,
-      link: articleUrl(id),
+    items: (await getPublishedPosts()).map((post) => ({
+      title: post.data.title,
+      description: post.data.description,
+      pubDate: post.data.pubDate,
+      categories: post.data.tags,
+      link: articleUrl(post),
     })),
   });
 };

@@ -1,8 +1,10 @@
 ---
 title: "Stop Using Frontier Models for Everything: An Advisor-Based Workflow in Codex"
 description: "Use a stronger reasoning model at selected decision points while keeping everyday implementation and verification with one primary agent."
+urlSlug: codex-advisor-workflow
 pubDate: 2026-12-22
 tags: [Codex, Developer Tools]
+contentType: article
 draft: true
 ---
 

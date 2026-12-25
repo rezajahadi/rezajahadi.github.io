@@ -1,0 +1,80 @@
+media:
+  input: public/images/blog
+  output: /images/blog
+  categories: [image]
+  rename: safe
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/blog
+    subfolders: false
+    filename: '{fields.urlSlug}.md'
+    create:
+      label: New article
+    view:
+      primary: title
+      fields: [title, contentType, pubDate, draft, urlSlug]
+      sort: [pubDate, title, contentType, draft]
+      search: [title, urlSlug, tags]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: urlSlug
+        label: URL slug
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+          message: Use lowercase letters, numbers and single hyphens between words.
+        description: 'Choose a unique slug for the URL `/blog/your-slug/`. Keep it stable after publication.'
+      - name: pubDate
+        label: Publication date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updatedDate
+        label: Updated date
+        type: date
+        default: ''
+        description: Leave empty until the article is revised. Use the publication date or later.
+        options:
+          format: yyyy-MM-dd
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        default: []
+      - name: contentType
+        label: Content type
+        type: select
+        required: true
+        default: article
+        options:
+          values:
+            - { value: article, label: Article }
+            - { value: tutorial, label: Tutorial }
+            - { value: note, label: Note }
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: 'Leave on while writing. Turning it off and saving on main sends the article to the production build.'
+      - name: body
+        label: Article body
+        type: rich-text
+        description: Use Heading 2 for article sections, fenced code blocks with a language, and alternative text for images.
+        options:
+          format: markdown
+          switcher: true

@@ -1,8 +1,19 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
 export async function getPublishedPosts() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime() || a.id.localeCompare(b.id));
+  const posts = await getCollection('blog');
+  const slugs = new Map<string, string>();
+  // Include drafts in this check so they cannot reserve a published article's URL.
+  for (const post of posts) {
+    const slug = articleSlug(post);
+    const previous = slugs.get(slug);
+    if (previous !== undefined) {
+      throw new Error(`Duplicate article URL /blog/${slug}/ in "${previous}" and "${post.id}". Choose a unique URL slug.`);
+    }
+    slugs.set(slug, post.id);
+  }
+  return posts.filter(({ data }) => !data.draft)
+    .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime() || a.id.localeCompare(b.id));
 }
 
 export async function getProjects() {
@@ -10,7 +21,8 @@ export async function getProjects() {
   return projects.sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 }
 
-export const articleUrl = (id: string) => `/blog/${id}/`;
+export const articleSlug = (post: CollectionEntry<'blog'>) => post.data.urlSlug ?? post.id;
+export const articleUrl = (post: CollectionEntry<'blog'>) => `/blog/${articleSlug(post)}/`;
 export const projectUrl = (id: string) => `/projects/${id}/`;
 export const dateLabel = new Intl.DateTimeFormat('en', {
   year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
