@@ -1,13 +1,16 @@
 ---
 title: "Stop Using Frontier Models for Everything: An Advisor-Based Workflow in Codex"
-description: "Use a stronger reasoning model at selected decision points while keeping everyday implementation and verification with one primary agent."
+description: >-
+  Use a stronger reasoning model at selected decision points while keeping
+  everyday implementation and verification with one primary agent.
 urlSlug: codex-advisor-workflow
 pubDate: 2026-12-22
-tags: [Codex, Developer Tools]
+tags:
+  - Codex
+  - Developer Tools
 contentType: article
-draft: true
+draft: false
 ---
-
 ## Spend deeper reasoning where it changes the outcome
 
 Changing an existing component, adding a route, and running a formatter usually have clear acceptance criteria. Choosing a data migration strategy or explaining an intermittent failure takes a different kind of work. Uncertainty spans more of the system, and an early mistake can make every subsequent step more expensive.
