@@ -1,7 +1,3 @@
-# Reza Jahadi’s website
-
-A static Astro site for engineering projects, research, and technical writing, hosted at [rezajahadi.github.io](https://rezajahadi.github.io/).
-
 ## Local development
 
 From the repository root, run:
