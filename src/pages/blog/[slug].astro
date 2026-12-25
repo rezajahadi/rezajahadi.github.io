@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { articleSlug, getPublishedPosts } from '../../data/content';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  if (__DRAFT_PREVIEW__) posts.push(...await getCollection('blog', ({ data }) => data.draft));
+  return posts.map((post) => ({ params: { slug: articleSlug(post) }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+<ArticleLayout post={post} headings={headings}>
+  <Content />
+</ArticleLayout>

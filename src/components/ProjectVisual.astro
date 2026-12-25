@@ -1,0 +1,44 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+const throughput = [3972.87, 6698.55, 7341.93];
+---
+{id === 'cuda-matrix-vector-multiplication' && (
+  <div class="project-visual cuda-visual" role="img" aria-label="Peak GPU speedup of about 2.9 times the CPU baseline, at 64 threads per block.">
+    <div class="visual-label">GPU speedup vs. CPU</div>
+    <div class="gpu-result"><strong>2.9×</strong><span>at 64 threads<br />per block</span></div>
+    <div class="speed-row"><span>CPU</span><i style="--value:34.48%"></i><b>1×</b></div>
+    <div class="speed-row"><span>GPU</span><i style="--value:100%"></i><b>2.9×</b></div>
+  </div>
+)}
+{id === 'kria-kv260-cnn' && (
+  <div class="project-visual fpga-visual" role="img" aria-label="KV260 inference throughput: 3,972.87 images per second with one thread, 6,698.55 with two, and 7,341.93 with three.">
+    <div class="visual-label">KV260 inference · images/s</div>
+    <div class="throughput-chart">
+      {throughput.map((value, index) => (
+        <div class="throughput-column">
+          <b>{Math.round(value).toLocaleString('en-US')}</b>
+          <div class="throughput-track"><i style={`--value:${value / throughput.at(-1)! * 100}%`}></i></div>
+          <span>{index + 1} {index === 0 ? 'thread' : 'threads'}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+{id === 'distributed-cnn-inference' && (
+  <div class="project-visual mpi-visual" role="img" aria-label="Conceptual comparison: data parallelism runs a complete model on each CPU process; pipeline parallelism assigns consecutive model stages to processes.">
+    <div class="visual-label">MPI inference strategies</div>
+    <div class="strategy">
+      <span>Data parallel</span>
+      <div class="data-nodes">
+        {Array.from({ length: 3 }, () => <div class="model-node"><i></i><i></i><i></i></div>)}
+      </div>
+    </div>
+    <div class="strategy">
+      <span>Pipeline</span>
+      <div class="pipeline-nodes">
+        <div class="stage-node"></div><b>→</b><div class="stage-node"></div><b>→</b><div class="stage-node"></div>
+      </div>
+    </div>
+  </div>
+)}

@@ -1,0 +1,14 @@
+---
+interface Props { featured?: boolean }
+const { featured = false } = Astro.props;
+---
+<img
+  class="portrait"
+  src="/images/reza-240.webp"
+  srcset="/images/reza-240.webp 240w, /images/reza-480.webp 480w"
+  sizes={featured ? '(max-width: 340px) 88px, (max-width: 620px) 120px, 248px' : '(max-width: 620px) 88px, 136px'}
+  width="240"
+  height="300"
+  alt="Portrait of Reza Jahadi"
+  decoding="async"
+/>

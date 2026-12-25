@@ -1,0 +1,99 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dateAttribute, dateLabel, readingMinutes } from '../data/content';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { post, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, draft } = post.data;
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+<BaseLayout title={title} description={description} type="article" noindex={draft} narrow>
+  <article>
+    <header class="page-heading detail-heading">
+      <a class="back-link" href="/blog/"><span aria-hidden="true">←</span> Writing</a>
+      <p class="entry-meta">
+        {draft ? <strong>Draft preview</strong> : <time datetime={dateAttribute(pubDate)}>{dateLabel.format(pubDate)}</time>}
+        {updatedDate && !draft && <> · Updated <time datetime={dateAttribute(updatedDate)}>{dateLabel.format(updatedDate)}</time></>}
+        { ` · ${readingMinutes(post.body)} min read` }
+      </p>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      {tags.length > 0 && <p class="entry-meta">{tags.join(' · ')}</p>}
+    </header>
+
+    {sections.length >= 4 && (
+      <nav class="article-toc" aria-label="Table of contents">
+          <details>
+          <summary>On this page</summary>
+          <ul>{sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+        </details>
+      </nav>
+    )}
+
+    <div class="prose article-body">
+      <slot />
+    </div>
+    <p class="article-end"><a class="back-link" href="/blog/"><span aria-hidden="true">←</span> Back to Writing</a></p>
+  </article>
+</BaseLayout>
+
+<script>
+  for (const heading of document.querySelectorAll<HTMLElement>('.article-body :is(h2, h3, h4, h5, h6)[id]')) {
+    const link = document.createElement('a');
+    link.className = 'heading-link';
+    link.href = '#' + encodeURIComponent(heading.id);
+    link.textContent = '#';
+    link.setAttribute('aria-label', 'Link to ' + heading.textContent);
+    heading.append(' ', link);
+  }
+
+  for (const table of document.querySelectorAll<HTMLTableElement>('.article-body table')) {
+    if (table.parentElement?.classList.contains('table-scroll')) continue;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-scroll';
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute('aria-label', table.caption?.textContent || 'Scrollable table');
+    table.before(wrapper);
+    wrapper.append(table);
+  }
+
+  for (const block of document.querySelectorAll<HTMLPreElement>('.article-body pre')) {
+    const code = block.querySelector('code');
+    if (!code) continue;
+    block.tabIndex = 0;
+    block.setAttribute('aria-label', 'Code block');
+    if (!navigator.clipboard?.writeText) continue;
+
+    const wrapper = document.createElement('div');
+    const button = document.createElement('button');
+    const status = document.createElement('span');
+    wrapper.className = 'code-block';
+    button.className = 'copy-code';
+    button.type = 'button';
+    button.textContent = 'Copy code';
+    status.className = 'visually-hidden';
+    status.setAttribute('role', 'status');
+    block.before(wrapper);
+    wrapper.append(button, block, status);
+
+    let reset: ReturnType<typeof setTimeout>;
+    button.addEventListener('click', async () => {
+      clearTimeout(reset);
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        button.textContent = 'Copied';
+        status.textContent = 'Code copied to clipboard.';
+      } catch {
+        button.textContent = 'Copy failed';
+        status.textContent = 'Copy failed. Select and copy the code manually.';
+      }
+      reset = setTimeout(() => { button.textContent = 'Copy code'; }, 2000);
+    });
+  }
+</script>

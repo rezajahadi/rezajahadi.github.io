@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { publications } from '../data/publications';
+import { thesis } from '../data/profile';
+
+const description = 'Research on efficient neural networks and GPUs, with an emphasis on GPU Tensor Cores, model compression, and hardware–software co-design.';
+---
+<BaseLayout title="Research" description={description} narrow>
+  <header class="page-heading">
+    <h1>Research</h1>
+    <p class="lede">{description}</p>
+  </header>
+  <section aria-labelledby="publication-heading">
+    <h2 id="publication-heading">Publications</h2>
+    <ul class="entry-list research-index">
+      {publications.map((publication) => <PublicationItem publication={publication} />)}
+    </ul>
+  </section>
+  <section class="home-section" aria-labelledby="thesis-heading">
+    <h2 id="thesis-heading">Master’s thesis</h2>
+    <p><a href={thesis.url}>{thesis.title}</a></p>
+    <p class="entry-meta">Lakehead University · 2025</p>
+  </section>
+</BaseLayout>

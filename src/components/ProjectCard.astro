@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { projectUrl } from '../data/content';
+import ProjectVisual from './ProjectVisual.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  featured?: boolean;
+}
+const { project, featured = false } = Astro.props;
+const { title, description, technologies } = project.data;
+const hasVisual = featured && ['cuda-matrix-vector-multiplication', 'kria-kv260-cnn', 'distributed-cnn-inference'].includes(project.id);
+---
+<li class:list={['project-entry', { 'gallery-card': hasVisual }]}>
+  <a class="project-link" href={projectUrl(project.id)} aria-labelledby={`project-${project.id}`}>
+    {hasVisual && <ProjectVisual id={project.id} />}
+    <div class="project-copy">
+      <p class="project-tag">{(featured ? technologies.slice(0, 2) : technologies).join(' · ')}</p>
+      <h3 id={`project-${project.id}`}>{title}</h3>
+      <p class="project-description">{description}</p>
+    </div>
+    <span class="project-arrow" aria-hidden="true">→</span>
+  </a>
+</li>

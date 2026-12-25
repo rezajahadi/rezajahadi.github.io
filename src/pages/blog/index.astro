@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleCard from '../../components/ArticleCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts } from '../../data/content';
+import { writingDescription } from '../../data/profile';
+
+const posts = await getPublishedPosts();
+const drafts = __DRAFT_PREVIEW__ ? await getCollection('blog', ({ data }) => data.draft) : [];
+const years = Object.groupBy(posts, ({ data }) => data.pubDate.getUTCFullYear());
+const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort((a, b) => a.localeCompare(b));
+const filterable = posts.length > 1 && tags.length > 1;
+---
+<BaseLayout title="Writing" description={writingDescription} narrow>
+  <header class="page-heading">
+    <h1>Writing</h1>
+    <p class="lede">{writingDescription}</p>
+  </header>
+
+  {posts.length ? (
+    <div id="published-archive">
+      {filterable && (
+        <div class="archive-filter" hidden>
+          <label for="article-tag">Filter by topic</label>
+          <select id="article-tag"><option value="">All topics</option>{tags.map((tag) => <option>{tag}</option>)}</select>
+          <p id="filter-status" role="status"></p>
+        </div>
+      )}
+      {Object.entries(years).sort(([a], [b]) => Number(b) - Number(a)).map(([year, entries]) => (
+        <section class="archive-year" aria-labelledby={`year-${year}`}>
+          <h2 id={`year-${year}`}>{year}</h2>
+          <ul class="entry-list">
+            {entries?.map((post) => <ArticleCard post={post} showReadingTime />)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  ) : <p class="empty-state">The first article is in progress. In the meantime, explore my <a href="/projects/">projects</a> or <a href="/research/">research</a>.</p>}
+
+  {drafts.length > 0 && (
+    <section class="home-section" aria-labelledby="draft-heading">
+      <h2 id="draft-heading">Local drafts</h2>
+      <ul class="entry-list">
+        {drafts.map((post) => <ArticleCard post={post} showReadingTime />)}
+      </ul>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  const filter = document.querySelector<HTMLSelectElement>('#article-tag');
+  const status = document.querySelector('#filter-status');
+  const groups = document.querySelectorAll<HTMLElement>('.archive-year');
+
+  if (filter && status) {
+    filter.addEventListener('change', () => {
+      let count = 0;
+      for (const group of groups) {
+        const entries = [...group.querySelectorAll<HTMLElement>('[data-article-tags]')];
+        for (const entry of entries) {
+          const tags: string[] = JSON.parse(entry.dataset.articleTags ?? '[]');
+          entry.hidden = filter.value !== '' && !tags.includes(filter.value);
+        }
+        group.hidden = entries.every((entry) => entry.hidden);
+        count += entries.filter((entry) => !entry.hidden).length;
+      }
+      status.textContent = `${count} ${count === 1 ? 'article' : 'articles'}`;
+    });
+    filter.closest<HTMLElement>('.archive-filter')?.removeAttribute('hidden');
+  }
+</script>
